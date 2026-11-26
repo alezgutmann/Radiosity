@@ -1,0 +1,1 @@
+- Einstiegsbeispiel für Paper *und* Slam: Cornell Box (rot/grün) – mit und ohne indirektes Licht im Vergleich. Die Cornell Box stammt genau aus dem Radiosity-Paper von 1984 [2].
