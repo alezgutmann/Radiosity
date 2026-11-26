@@ -4,7 +4,11 @@
 
 ## Abstract
 
-Lokale Beleuchtungsmodelle, wie das Phong-Beleuchtungsmodell, berechnen die Farbe einer Fläche (oder eines Vertices) anhand des direkt einfallenden Lichts. Das von anderen Oberflächen abgestrahlte/reflektierte Licht wird hierbei nicht beachtet, oder durch ein konstantes ambientes Licht bei der Berechnung der Farbe einer Fläche approximiert.
+Lokale Beleuchtungsmodelle, wie das Phong-Beleuchtungsmodell, berechnen die Farbe einer Fläche (oder eines Vertices) anhand des direkt einfallenden Lichts. Das von anderen Oberflächen diffus abgestrahlte/reflektierte Licht wird hierbei nicht beachtet, oder durch ein konstantes ambientes Licht bei der Berechnung der Farbe einer Fläche approximiert.
+
+Radiosity ist ein globales Beleuchtungsmodell, das an Stelle der Approximation eines konstanten ambienten Lichts genutzt werden kann, um die diffusen Reflexionen aller Flächen einer Szene exakt zu berechnen. 
+
+Diese Arbeit erklärt die mathematischen und physikalischen Grundlagen hinter Radiosity und erläutert Verfahren zur Berechnung/Lösung der Radiosity einer Szene und deren Vor- und Nachteile. Dies geschieht anhand einer interaktiven Simulation.
 
 ## Einleitung
 
