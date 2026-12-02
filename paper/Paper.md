@@ -67,6 +67,39 @@ Dabei ist $E(x)$ die Eigenemission, $r_{xy}$ der Abstand der Punkte, $\theta_x,\
 
 ## Verfahren zur Berechnung
 
+### Diskretisierung
+
+Die kontinuierliche Gleichung ist nicht geschlossen lösbar (quelle?). Daher wird die Szene in $n$ kleine, ebene Flächenstücke (**Patches**) zerlegt, auf denen Radiosity und Reflexionsgrad jeweils als konstant angenommen werden. Für jedes Patch $i$ mit Fläche $A_i$ gilt dann die **diskrete Radiosity-Gleichung**:
+
+$$B_i = E_i + \rho_i \sum_{j=1}^{n} F_{ij}\, B_j \qquad (i = 1,\dots,n).$$
+
+(quelle?)
+
+Lichtquellen sind Patches mit $E_i > 0$, für alle anderen gilt $E_i = 0$ [8]. Die Gleichung wird in der Praxis pro Farbkanal (R, G, B) gelöst. (quelle?)
+
+[folgenden absatz wissenschaftlicher schreiben:]
+
+Für die geometrische Grundlage der Patches werden Werkzeuge aus [VL 03] benötigt (wozu werden die benötigt ???): Das **Kreuzprodukt** liefert Normale und Flächeninhalt eines Patches, das **Skalarprodukt** normierter Vektoren den Kosinus der Winkel $\theta_i, \theta_j$ [VL 03]. Ein negatives Skalarprodukt zeigt an, dass zwei Patches in unterschiedlichen Halbräumen liegen und sich nicht „sehen“ können [VL 03] – ein einfacher, aber wichtiger Test bei der Formfaktorberechnung.
+
+### Formfaktoren
+
+Der **Formfaktor** $F_{ij}$ gibt an, welcher Anteil der Energie, die Patch $i$ verlässt, auf Patch $j$ trifft [9]. Er hängt ausschließlich von der Geometrie ab – nicht von Material oder Licht – und kann daher vor dem Lösen der Gleichung berechnet werden:
+
+$$F_{ij} = \frac{1}{A_i} \int_{A_i}\int_{A_j} \frac{\cos\theta_i \cos\theta_j}{\pi\, r^2}\, V_{ij}\,\mathrm{d}A_j\,\mathrm{d}A_i .$$
+
+Formfaktoren besitzen zwei wichtige Eigenschaften:
+
+1. **Reziprozität:** $A_i F_{ij} = A_j F_{ji}$. Es muss also nur etwa die Hälfte der Formfaktoren berechnet werden [10].
+2. **Summenregel:** In einer geschlossenen Umgebung gilt $\sum_j F_{ij} = 1$, weil die gesamte abgestrahlte Energie irgendwo ankommen muss [9, 11]. Für ebene Patches gilt außerdem $F_{ij} = 0$.
+
+### Hemisphäre (Nusselt Analogie)
+
+Eine anschauliche Interpretation dieser Gleichung liefert die **Nusselt-Analogie**: Man projiziert Patch $j$ zuerst auf eine Einheitshalbkugel über Patch $i$ und diese Projektion anschließend senkrecht auf die Grundfläche der Halbkugel (hier bild einfügen dazu). Man nutzt nur eine Hemisphäre, da der Teil auf der "falschen" Seite der sphäre nicht auf die richtige seite des patches strahlen würde (für diesen satz bessere ausdrucksweise + quelle). Der Formfaktor entspricht dem Anteil der Kreisfläche (Fläche $\pi$), der von dieser Projektion bedeckt wird [11]. Die Projektion auf die Halbkugel erfasst dabei den Raumwinkel (also $\cos\theta_j / r^2$), die Projektion auf den Kreis den Faktor $\cos\theta_i$ und die Normierung durch $\pi$ [11].
+
+### Hemicube
+
+Darauf baut der **Hemicube** von Cohen und Greenberg (1985) auf: Statt einer Halbkugel wird ein halber Würfel um das Patch gelegt, dessen Seiten in Pixelzellen unterteilt sind. Alle anderen Patches werden mit einem Z-Buffer (was ist ein z-buffer?? maybe hier n dieser stelle noch erklären) auf diese Seiten gerendert; die Summe der vorberechneten „Delta-Formfaktoren“ ((was sind delta formfaktoren?? ggf hier auch erklären... ist das einfach der unterschied zwischen den formfaktoren wie wenn sie auf dem kreis wären, um so von den pixelzellen des cubes zurück auf den kreis zu kommen??)) der belegten Zellen ergibt den Formfaktor [10, 12]. Der große Vorteil: Sichtbarkeit und Verdeckung werden mit Rasterisierungs-Hardware gelöst, wodurch auch Schatten durch verdeckende Objekte berechenbar werden [2] (im vergleich zu hemisphäre???). Im Original von 1984 waren die Formfaktoren noch analytisch (= diskrete berechnungsweise??) berechnet worden, weshalb dort keine verdeckenden Objekte in der Box standen [2]. Für das Hemicube-Rendering werden – wie bei einer Kamera – Sicht- und Projektionstransformationen benötigt [VL 08, VL 09] (whyyyy???).
+
 ### Optimierungen
 - lightmap für eine szene einmal aufwändig berechnen und dann in texturen speichern
 
@@ -74,7 +107,7 @@ Dabei ist $E(x)$ die Eigenemission, $r_{xy}$ der Abstand der Punkte, $\theta_x,\
 ### Weitere Verfahren
 neben der formfaktor berechnung gibt es noch (quelle: https://bowers.cornell.edu/cornell-box):
 - Spherical Harmonics
-- discontinuity meshing
+- discontinuity meshing -> soll dieses problem mit den schatten etwas abfangen
 
 ## Simulation
 
@@ -115,9 +148,9 @@ teilnehmende medien (rauch, nebel) in hier behandelten gleichungen noch nicht be
 3. simulation anhand dieses ersten entwurfs generieren lassen
 4. ki entwurf durchgehen und interessante punkte nachgehen
 5. eigenen entwurf in markdown schreiben mit plätzen wo bilder eingefügt werden sollen und in unwissenschaftlicher sprache zur schnelleren arbeit
-6. ki nach bildern recherchieren lassen mit prompt:
+6. ki nach bildern recherchieren lassen mit prompt bzw. generieren lassen zum zeigen der gleichungen
 7. simulation erweitern lassen mit neuen ideen zur veranschaulichung nun mit besserem verständnis welcher mathematischer teil wie erklärt werden kann
-8. ki eigenes markdown paper ordentlich ausformulieren lassen-> dann vergleich der dateien und schauen ob die changes der KI auch die gelcieh semantik besitzen wie das umgangssprachliche vorher
+8. ki eigenes markdown paper ordentlich ausformulieren lassen (prompten dass es das markdown aufs absoluteste zernehmen soll und das selbe prompt ein paar mal wiederholen nur um sicherzugehen dass es auch alles erwischt)-> dann vergleich der dateien und schauen ob die changes der KI auch die gelcieh semantik besitzen wie das umgangssprachliche vorher
 9. ki das auf latex vorlage von ieee umsetzen lassen und schauen wie viele seiten es am ende werden
 10. ggf. kürzen, wenn über 5 seiten
 - pointless ohne auch selber die folien und das thema zu kennen 

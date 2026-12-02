@@ -103,13 +103,15 @@ Dabei ist $E(x)$ die Eigenemission, $r_{xy}$ der Abstand der Punkte, $\theta_x,\
 
 ### 3.1 Diskretisierung in Patches
 
-Die kontinuierliche Gleichung ist nicht geschlossen lösbar. Daher wird die Szene in $n$ kleine, ebene Flächenstücke (**Patches**) zerlegt, auf denen Radiosity und Reflexionsgrad jeweils als konstant angenommen werden. Für jedes Patch $i$ mit Fläche $A_i$ gilt dann die **diskrete Radiosity-Gleichung**:
+Die kontinuierliche Gleichung ist nicht geschlossen lösbar (quelle?). Daher wird die Szene in $n$ kleine, ebene Flächenstücke (**Patches**) zerlegt, auf denen Radiosity und Reflexionsgrad jeweils als konstant angenommen werden. Für jedes Patch $i$ mit Fläche $A_i$ gilt dann die **diskrete Radiosity-Gleichung**:
 
 $$B_i = E_i + \rho_i \sum_{j=1}^{n} F_{ij}\, B_j \qquad (i = 1,\dots,n).$$
 
-In Worten: Was ein Patch abstrahlt, ist das, was es selbst emittiert, plus der reflektierte Anteil dessen, was von allen anderen Patches bei ihm ankommt. Lichtquellen sind einfach Patches mit $E_i > 0$, für alle anderen gilt $E_i = 0$ [8]. Die Gleichung wird in der Praxis pro Farbkanal (R, G, B) gelöst – analog zur Vorlesung, in der die Reflexionsfunktion für jeden Farbkanal separat ausgewertet wird [VL 10].
+(quelle?)
 
-Für die geometrische Grundlage der Patches werden Werkzeuge aus [VL 03] benötigt: Das **Kreuzprodukt** liefert Normale und Flächeninhalt eines Patches, das **Skalarprodukt** normierter Vektoren den Kosinus der Winkel $\theta_i, \theta_j$ [VL 03]. Ein negatives Skalarprodukt zeigt an, dass zwei Patches in unterschiedlichen Halbräumen liegen und sich nicht „sehen“ können [VL 03] – ein einfacher, aber wichtiger Test bei der Formfaktorberechnung.
+In Worten: Was ein Patch abstrahlt, ist das, was es selbst emittiert, plus der reflektierte Anteil dessen, was von allen anderen Patches bei ihm ankommt. Lichtquellen sind Patches mit $E_i > 0$, für alle anderen gilt $E_i = 0$ [8]. Die Gleichung wird in der Praxis pro Farbkanal (R, G, B) gelöst – analog zur Vorlesung, in der die Reflexionsfunktion für jeden Farbkanal separat ausgewertet wird [VL 10].
+
+Für die geometrische Grundlage der Patches werden Werkzeuge aus [VL 03] benötigt (wozu werden die benötigt ???): Das **Kreuzprodukt** liefert Normale und Flächeninhalt eines Patches, das **Skalarprodukt** normierter Vektoren den Kosinus der Winkel $\theta_i, \theta_j$ [VL 03]. Ein negatives Skalarprodukt zeigt an, dass zwei Patches in unterschiedlichen Halbräumen liegen und sich nicht „sehen“ können [VL 03] – ein einfacher, aber wichtiger Test bei der Formfaktorberechnung.
 
 ### 3.2 Formfaktoren
 
@@ -120,7 +122,7 @@ $$F_{ij} = \frac{1}{A_i} \int_{A_i}\int_{A_j} \frac{\cos\theta_i \cos\theta_j}{\
 Formfaktoren besitzen zwei wichtige Eigenschaften:
 
 1. **Reziprozität:** $A_i F_{ij} = A_j F_{ji}$. Es muss also nur etwa die Hälfte der Formfaktoren berechnet werden [10].
-2. **Summenregel:** In einer geschlossenen Umgebung gilt $\sum_j F_{ij} = 1$, weil die gesamte abgestrahlte Energie irgendwo ankommen muss [9, 11]. Für ebene Patches gilt außerdem $F_{ii} = 0$.
+2. **Summenregel:** In einer geschlossenen Umgebung gilt $\sum_j F_{ij} = 1$, weil die gesamte abgestrahlte Energie irgendwo ankommen muss [9, 11]. Für ebene Patches gilt außerdem $F_{ij} = 0$.
 
 Eine anschauliche Interpretation liefert die **Nusselt-Analogie**: Man projiziert Patch $j$ zunächst auf eine Einheitshalbkugel über Patch $i$ und diese Projektion anschließend senkrecht auf die Grundfläche der Halbkugel. Der Formfaktor entspricht dem Anteil der Kreisfläche (Fläche $\pi$), der von dieser Projektion bedeckt wird [11]. Die Projektion auf die Halbkugel erfasst dabei den Raumwinkel (also $\cos\theta_j / r^2$), die Projektion auf den Kreis den Faktor $\cos\theta_i$ und die Normierung durch $\pi$ [11].
 
