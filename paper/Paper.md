@@ -127,17 +127,16 @@ In lokalen Modellen hat selbst ein **Emissionslicht** normalerweise keinen Einfl
 teilnehmende medien (rauch, nebel) in hier behandelten gleichungen noch nicht beachtet, aber dafür gibt es auch lösungen (siehe "spätere erweiterung [5]).
 
 ## Klausuraufgaben
-1. Konvergiert das iterative Verfahren bei der Berechnung von Radiosity zu ... . In anderen Worten: ist die iterative Berechnung von Radiosity ein Greedy-Algorithmus?
+1. Konvergiert das iterative Verfahren bei der Berechnung von Radiosity? Kann man deshalb die Zwischenergebnisse der Radiosity schon zum Rendern benutzen?
    
-   Lösung: Ja die iterative Lösung des Gleichungssystems konvergiert zur globalen Lösung des Gleichungssystems.
+   Lösung: Ja, da die iterative Lösung des Gleichungssystems konvergiert zur globalen Lösung des Gleichungssystems.
 
 2. Welche der folgenden Aussagen ist/sind korrekt:
-   1. Radiosity muss pro Frame neu berechnet werden
-   2. Radiosity muss bei jeder Bewegung der Kamera in einer Szene neu berechnet werden
-   3. Radiosity muss bei jeder Veränderung der Szene neu berechnet werden
-   4. Radiosity muss für eine starre Szene nur einmal berechnet werden
+   1. Radiosity muss bei jeder Bewegung der Kamera in einer Szene neu berechnet werden
+   2. Radiosity muss bei jeder Veränderung der Szene neu berechnet werden
+   3. Radiosity muss für eine statische Szene nur einmal berechnet werden
 
-   Lösung: 3 und 4 sind korrekt
+   Lösung: 2 und 3 sind korrekt
 
 3. Unter welcher Voraussetzung lohnt es sich die Radiosity einer Szene in einer lightmap zu speichern und der Szene als "Textur" mitzugeben?
 
